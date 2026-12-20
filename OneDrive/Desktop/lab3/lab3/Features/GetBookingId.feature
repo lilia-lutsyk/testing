@@ -21,6 +21,6 @@ Feature: Get Booking IDs
     And the response by data should contain booking IDs
 
  Scenario Outline: Retrieve specific booking details by ID
-    When I send a GET request to "https://restful-booker.herokuapp.com/booking/2776"
+    When I send a GET request to "https://restful-booker.herokuapp.com/booking/863"
     Then the response status code for specific ID should be 200
-    And the response should contain booking details for ID 2776
+    And the response should contain booking details for ID 863

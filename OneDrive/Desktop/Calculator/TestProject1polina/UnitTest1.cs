@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Data.SqlClient;
+using System.Linq;
 using NUnit.Framework;
 using AnalaizerClassLibrary;
 
@@ -10,10 +11,9 @@ namespace AnalaizerClassLibrary.Tests
     [TestFixture]
     public class SeparateTests
     {
-        // Рядок підключення до вашого MS SQL Server / Docker
+        // Рядок підключення до MS SQL Server / Docker
         private static readonly string connectionString =
-            @"Server=localhost,1433;Database=lab1;User Id=sa;Password=YourPassword123!;TrustServerCertificate=True;";
-
+            @"Server=DESKTOP-21RFT4C;Database=lab1;Trusted_Connection=True;TrustServerCertificate=True;";
         // Метод підтягує тестові дані з бази SQL
         public static IEnumerable<TestCaseData> GetDbTestData()
         {
@@ -27,7 +27,7 @@ namespace AnalaizerClassLibrary.Tests
                 {
                     while (reader.Read())
                     {
-                        string expr = reader["Expression"].ToString();
+                        string expr = reader["Expression"]?.ToString() ?? "";
                         string expectedTokens = reader["ExpectedTokens"]?.ToString() ?? "";
                         string expectedError = reader["ExpectedError"]?.ToString() ?? "";
 
@@ -44,8 +44,8 @@ namespace AnalaizerClassLibrary.Tests
             if (string.IsNullOrEmpty(expectedError))
             {
                 // Позитивний сценарій: розбиття на токени
-                ArrayList actualTokens = AnalaizerClass.Separate(expression);
-                string result = string.Join(",", actualTokens.ToArray());
+                var actualTokens = AnalaizerClass.Separate(expression);
+                string result = string.Join(",", actualTokens.Cast<object>());
 
                 Assert.That(result, Is.EqualTo(expectedTokens));
             }

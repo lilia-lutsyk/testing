@@ -9,7 +9,6 @@ using System.Threading.Tasks;
 
 namespace AnalaizerClassLibrary
 {
-
     public static class AnalaizerClass
     {
         private const char SYMBOL_CLOSE_BRACKET = ')';
@@ -18,58 +17,53 @@ namespace AnalaizerClassLibrary
         private const char SYMBOL_OPERATOR_SUB = '-';
         private const char SYMBOL_OPERATOR_DIV = '/';
         private const char SYMBOL_OPERATOR_MUL = '*';
-        private const char SYMBOL_OPERATOR_MOD = '%';
+        private const string SYMBOL_OPERATOR_MOD = "mod";
         private const char SYMBOL_UNARY_PLUS = 'p';
         private const char SYMBOL_UNARY_MINUS = 'm';
 
+        private static readonly char[] _operators = new char[]
+        {
+            SYMBOL_OPERATOR_ADD,
+            SYMBOL_OPERATOR_SUB,
+            SYMBOL_OPERATOR_MUL,
+            SYMBOL_OPERATOR_DIV
+        };
 
-        private static readonly char[] _operators = new char[]  // бінарні операції
-            {
-                SYMBOL_OPERATOR_ADD,
-                SYMBOL_OPERATOR_SUB,
-                SYMBOL_OPERATOR_MUL,
-                SYMBOL_OPERATOR_DIV,
-                SYMBOL_OPERATOR_MOD
-            };
+        private static readonly char[] _unary_operators = new char[]
+        {
+            SYMBOL_UNARY_MINUS,
+            SYMBOL_UNARY_PLUS
+        };
 
-        private static readonly char[] _unary_operators = new char[]  // унарні операції
-            {
-                SYMBOL_UNARY_MINUS,
-                SYMBOL_UNARY_PLUS
-            };
+        private static readonly char[] _brackets = new char[]
+        {
+            SYMBOL_OPEN_BRACKET,
+            SYMBOL_CLOSE_BRACKET
+        };
 
-        private static readonly char[] _brackets = new char[]  // дужки для розділу виразів
-            {
-                SYMBOL_OPEN_BRACKET,
-                SYMBOL_CLOSE_BRACKET
-            };
-
-        /// <summary> 
-        /// максимальна глибина вкладеності
-        /// </summary> 
+        /// <summary>
+        /// Максимальна глибина вкладеності дужок (4.3.2)
+        /// </summary>
         private const int MAX_DEPTH_BRACKET = 3;
 
-        /// <summary> 
-        /// максимальна довжина виразу (символів)
-        /// </summary> 
-        private const int MAX_LENGHT_EXPRESSION = 65536;
+        /// <summary>
+        /// Максимальна довжина виразу в символах (4.3.7)
+        /// </summary>
+        private const int MAX_LENGHT_EXPRESSION = 65535;
 
-        /// <summary> 
-        /// максимальна кількість операторів та чисел у виразі
-        /// </summary> 
+        /// <summary>
+        /// Максимальна сумарна кількість операторів та чисел (4.3.1)
+        /// </summary>
         private const int MAX_COUNT_OPERANDS = 30;
 
-
-        /// <summary> 
-        /// позиція виразу, на якій знайдена синтаксична помилка 
-        /// (у випадку відловлення на рівні виконання - не визначається) 
-        /// </summary>     
-
+        /// <summary>
+        /// Позиція виразу, на якій знайдена синтаксична помилка
+        /// </summary>
         private static int erposition = 0;
 
         /// <summary>
         /// Вхідний вираз
-        /// </summary>        
+        /// </summary>
         public static string expression = "";
 
         /// <summary>
@@ -78,186 +72,197 @@ namespace AnalaizerClassLibrary
         /// </summary>
         public static bool ShowMessage = false;
 
+        private static string RemoveAllWhitespace(string input)
+        {
+            if (string.IsNullOrEmpty(input))
+                return "";
+
+            StringBuilder sb = new StringBuilder(input.Length);
+            for (int i = 0; i < input.Length; i++)
+            {
+                if (!char.IsWhiteSpace(input[i]))
+                    sb.Append(input[i]);
+            }
+            return sb.ToString();
+        }
 
         /// <summary>
-        /// Перевірка коректності структури в дужках вхідного виразу
+        /// Перевірка коректності структури в дужках вхідного виразу (глибина не більше 3)
         /// </summary>
-        /// <returns> true - якщо все нормально, false - якщо  є помилка </returns>
-        /// метод біжить по вхідному виразу, символ за символом аналізуючи його, і рахуючи кількість дужок.
-        /// У разі виникнення помилки повертає false, а в erposition записує позицію, на якій виникла помилка.
         public static bool CheckCurrency()
         {
             erposition = 0;
-
+            string expr = RemoveAllWhitespace(expression ?? "");
             Stack<int> openBracket = new Stack<int>();
 
-            for (int i = 0; i < expression.Length; i++)
+            for (int i = 0; i < expr.Length; i++)
             {
-                if (expression[i] == SYMBOL_OPEN_BRACKET)
+                if (expr[i] == SYMBOL_OPEN_BRACKET)
                 {
                     openBracket.Push(i);
 
                     if (openBracket.Count > MAX_DEPTH_BRACKET)
                     {
                         erposition = i;
-                        
                         return false;
                     }
                 }
-                else
+                else if (expr[i] == SYMBOL_CLOSE_BRACKET)
                 {
-                    if (expression[i] == ')')
+                    if (openBracket.Count == 0)
                     {
-                        if (openBracket.Count == 0) // варіант, при якому закриваюча дужка, використана без відкриваючої дужки                                                    
-                        {
-                            erposition = i;
-                            
-                            return false;
-                        }
-                        else
-                            openBracket.Pop();
+                        erposition = i;
+                        return false;
+                    }
+                    else
+                    {
+                        openBracket.Pop();
                     }
                 }
             }
 
-            if (openBracket.Count > 0) // якщо кількість выдкриваючих дужок, быльше кількості закриваючих
+            if (openBracket.Count > 0)
             {
                 erposition = openBracket.Peek();
-                
                 return false;
             }
 
             return true;
         }
 
-
-        ///<summary>
-        /// Форматує вхідний вираз, виставляючи між операторами пропуски і видаляючи зайві, 
-        /// а також знаходить нерозпізнані оператори, стежить за кінцем рядка 
-        /// а також знаходить помилки в кінці рядка 
+        /// <summary>
+        /// Перевіряє та нормалізує вхідний вираз.
+        /// Повертає нормалізований рядок або рядок помилки, що починається з '&'.
         /// </summary>
-        ///<returns> кінцевий рядок або повідомлення про помилку, що починаються з спец. символу &</returns>
         public static string Format()
         {
-            expression = expression.Replace(" ", "");    // видаляэмо всі пробіли у виразі
-
-
-            if (expression.Length > MAX_LENGHT_EXPRESSION)
+            string raw = expression ?? "";
+            if (raw.Length > MAX_LENGHT_EXPRESSION)
                 return "&" + ErrorsExpression.ERROR_07;
 
-            if (expression == "") return "";
+            string compact = RemoveAllWhitespace(raw);
+            if (compact.Length > MAX_LENGHT_EXPRESSION)
+                return "&" + ErrorsExpression.ERROR_07;
 
-            for (int i = 0; i < expression.Length; i++)
+            if (compact == "")
+                return "";
+
+            List<string> tokens;
+            try
             {
-                char currentSymbol = expression[i];
-
-                // перевірка на невідомий символа оператора
-                if (char.IsDigit(currentSymbol) ||
-                    _operators.Contains(currentSymbol) ||
-                    _brackets.Contains(currentSymbol) ||
-                    _unary_operators.Contains(currentSymbol))
-                    continue;
-
-                return "&" + ErrorsExpression.GetFullStringError(ErrorsExpression.ERROR_02, i);
+                tokens = Separate(compact).ToList();
+            }
+            catch
+            {
+                return "&" + ErrorsExpression.ERROR_02;
             }
 
-            char startSymbol = expression[0];
-            // перевірка на невірний початок виразу
-            if (!char.IsDigit(startSymbol) &&
-                startSymbol != SYMBOL_OPEN_BRACKET &&
-                startSymbol != SYMBOL_UNARY_MINUS &&
-                startSymbol != SYMBOL_UNARY_PLUS)
+            int operandsAndOperatorsCount = 0;
+
+            for (int i = 0; i < tokens.Count; i++)
+            {
+                string tok = tokens[i];
+                bool isNumber = tok.All(char.IsDigit);
+                bool isMod = string.Equals(tok, SYMBOL_OPERATOR_MOD, StringComparison.OrdinalIgnoreCase);
+                bool isSingleOp = tok.Length == 1 &&
+                                  (_operators.Contains(tok[0]) ||
+                                   _unary_operators.Contains(tok[0]) ||
+                                   _brackets.Contains(tok[0]));
+
+                if (!isNumber && !isMod && !isSingleOp)
+                {
+                    int errPos = compact.IndexOf(tok);
+                    return "&" + ErrorsExpression.GetFullStringError(ErrorsExpression.ERROR_02, errPos < 0 ? 0 : errPos);
+                }
+
+                if (isNumber || isMod || (tok.Length == 1 && (_operators.Contains(tok[0]) || _unary_operators.Contains(tok[0]))))
+                {
+                    operandsAndOperatorsCount++;
+                    if (operandsAndOperatorsCount > MAX_COUNT_OPERANDS)
+                        return "&" + ErrorsExpression.ERROR_08;
+                }
+            }
+
+            string first = tokens[0];
+            bool validStart = first.All(char.IsDigit) ||
+                              first == SYMBOL_OPEN_BRACKET.ToString() ||
+                              first == SYMBOL_UNARY_MINUS.ToString() ||
+                              first == SYMBOL_UNARY_PLUS.ToString();
+            if (!validStart)
                 return "&" + ErrorsExpression.ERROR_03;
 
-
-            char endSymbol = expression[expression.Length - 1];
-            // перевірка на закінчення всього виразу
-            if (!char.IsDigit(endSymbol) &&
-                endSymbol != SYMBOL_CLOSE_BRACKET)
+            string last = tokens[tokens.Count - 1];
+            bool validEnd = last.All(char.IsDigit) || last == SYMBOL_CLOSE_BRACKET.ToString();
+            if (!validEnd)
                 return "&" + ErrorsExpression.ERROR_05;
 
-
-            for (int i = 0; i < expression.Length; i++)
+            for (int i = 0; i < tokens.Count; i++)
             {
-                char currentSymbol = expression[i];
+                string curr = tokens[i];
+                bool currIsNum = curr.All(char.IsDigit);
+                bool currIsBinOp = (curr.Length == 1 && _operators.Contains(curr[0])) ||
+                                   string.Equals(curr, SYMBOL_OPERATOR_MOD, StringComparison.OrdinalIgnoreCase);
+                bool currIsUnOp = curr.Length == 1 && _unary_operators.Contains(curr[0]);
 
-                // проверка следующего символе после цифры
-                if (char.IsDigit(currentSymbol))
+                if (i < tokens.Count - 1)
                 {
-                    if (i < expression.Length - 1)
-                    {
-                        char nextSymbol = expression[i + 1];
-                        if (nextSymbol == SYMBOL_OPEN_BRACKET || nextSymbol == SYMBOL_UNARY_MINUS || nextSymbol == SYMBOL_UNARY_PLUS)
-                        {
-                            return "&" + ErrorsExpression.GetFullStringError(ErrorsExpression.ERROR_01, i + 1);
-                        }
-                    }
-                }
+                    string next = tokens[i + 1];
+                    bool nextIsNum = next.All(char.IsDigit);
+                    bool nextIsBinOp = (next.Length == 1 && _operators.Contains(next[0])) ||
+                                       string.Equals(next, SYMBOL_OPERATOR_MOD, StringComparison.OrdinalIgnoreCase);
+                    bool nextIsUnOp = next.Length == 1 && _unary_operators.Contains(next[0]);
 
+                    if (currIsNum && (next == SYMBOL_OPEN_BRACKET.ToString() || nextIsUnOp))
+                        return "&" + ErrorsExpression.GetFullStringError(ErrorsExpression.ERROR_01, i + 1);
 
-                // перевірка на два оператори підряд            
-                if (_operators.Contains(currentSymbol))
-                {
-                    if (i < expression.Length - 1)
+                    if (currIsBinOp)
                     {
-                        char nextSymbol = expression[i + 1];
-                        if (_operators.Contains(nextSymbol))
+                        if (nextIsBinOp)
                             return "&" + ErrorsExpression.GetFullStringError(ErrorsExpression.ERROR_04, i + 1);
 
-                        if (!char.IsDigit(nextSymbol) && nextSymbol != SYMBOL_OPEN_BRACKET && nextSymbol != SYMBOL_UNARY_MINUS && nextSymbol != SYMBOL_UNARY_PLUS)
-                            return "&" + ErrorsExpression.ERROR_03;
+                        if (!nextIsNum && next != SYMBOL_OPEN_BRACKET.ToString() && !nextIsUnOp)
+                            return "&" + ErrorsExpression.GetFullStringError(ErrorsExpression.ERROR_03, i + 1);
                     }
-                }
 
-                // перевірка на сивол після відкриваючої дужки
-                if (currentSymbol == SYMBOL_OPEN_BRACKET)
-                {
-                    if (i < expression.Length - 1)
+                    if (curr == SYMBOL_OPEN_BRACKET.ToString())
                     {
-                        char nextSymbol = expression[i + 1];
-                        if (nextSymbol == SYMBOL_CLOSE_BRACKET || _operators.Contains(nextSymbol))
-                            return "&" + ErrorsExpression.ERROR_03;
+                        if (next == SYMBOL_CLOSE_BRACKET.ToString() || nextIsBinOp)
+                            return "&" + ErrorsExpression.GetFullStringError(ErrorsExpression.ERROR_03, i + 1);
                     }
-                }
 
-                // перевірка на символ після закриваючої дужки
-                if (currentSymbol == SYMBOL_CLOSE_BRACKET)
-                {
-                    if (i < expression.Length - 1)
+                    if (curr == SYMBOL_CLOSE_BRACKET.ToString())
                     {
-                        char nextSymbol = expression[i + 1];
-                        if (!_operators.Contains(nextSymbol) && nextSymbol != SYMBOL_CLOSE_BRACKET)
-                            return "&" + ErrorsExpression.ERROR_03;
+                        if (!nextIsBinOp && next != SYMBOL_CLOSE_BRACKET.ToString())
+                            return "&" + ErrorsExpression.GetFullStringError(ErrorsExpression.ERROR_03, i + 1);
                     }
-                }
 
-                // перевірка на сиволи після унарного оператора
-                if (_unary_operators.Contains(currentSymbol))
-                {
-                    if (i < expression.Length - 1)
+                    if (currIsUnOp)
                     {
-                        char nextSymbol = expression[i + 1];
-                        if (nextSymbol == SYMBOL_CLOSE_BRACKET || _unary_operators.Contains(nextSymbol) || _operators.Contains(nextSymbol))
-                            return "&" + ErrorsExpression.ERROR_03;
+                        if (next == SYMBOL_CLOSE_BRACKET.ToString() || nextIsBinOp || nextIsUnOp)
+                            return "&" + ErrorsExpression.GetFullStringError(ErrorsExpression.ERROR_03, i + 1);
                     }
-                    else
-                        return "&" + ErrorsExpression.ERROR_05;
                 }
-
+                else if (currIsUnOp)
+                {
+                    return "&" + ErrorsExpression.ERROR_05;
+                }
             }
 
+            expression = string.Join(" ", tokens);
             return expression;
-
         }
 
-
         /// <summary>
-        /// метод визначає чи є стрічка оператором 
-        /// </summary> 
-        /// <param name="c"></param>
-        /// <returns> true - якщо, сивол э оператором, false - якщо сивол не э оператором </returns>        
+        /// Визначає, чи є рядок оператором або дужкою
+        /// </summary>
         private static bool IsOperator(string s)
         {
+            if (string.IsNullOrEmpty(s))
+                return false;
+
+            if (string.Equals(s, SYMBOL_OPERATOR_MOD, StringComparison.OrdinalIgnoreCase))
+                return true;
+
             if (s.Length == 1)
             {
                 char c = s[0];
@@ -269,25 +274,19 @@ namespace AnalaizerClassLibrary
         }
 
         /// <summary>
-        /// метод визначає чи є символ роздилителем 
+        /// Визначає, чи є символ роздільником (будь-який пробільний символ)
         /// </summary>
-        /// <param name="c"></param>
-        /// <returns> true - символ є пробілом, інакше false</returns>        
         private static bool IsDelimeter(char c)
         {
-            return (c == ' ' ? true : false);
+            return char.IsWhiteSpace(c);
         }
 
         /// <summary>
-        /// метод повертає пріоритет оператора 
+        /// Повертає пріоритет оператора
         /// </summary>
-        /// <param name="s"></param>
-        /// <returns></returns>         
-        static private byte GetPriority(string s)
+        private static byte GetPriority(string s)
         {
-
-
-            switch (s)
+            switch (s.ToLowerInvariant())
             {
                 case "(":
                 case ")":
@@ -298,7 +297,7 @@ namespace AnalaizerClassLibrary
                 case "*":
                 case "/":
                     return 2;
-                case "%":
+                case "mod":
                     return 3;
                 case "m":
                 case "p":
@@ -308,86 +307,114 @@ namespace AnalaizerClassLibrary
             }
         }
 
+        /// <summary>
+        /// Розбиває вхідний рядок на токени (числа, 'mod', оператори та дужки), ігноруючи пробіли
+        /// </summary>
         public static IEnumerable<string> Separate(string input)
         {
+            if (string.IsNullOrEmpty(input))
+                yield break;
+
             int pos = 0;
             while (pos < input.Length)
             {
-                string s = string.Empty + input[pos];
-                if (!_operators.Union(_brackets).Union(_unary_operators).Contains(input[pos]))
-                //if (!_operators.Contains(input[pos]) || !_unary_operators.Contains(input[pos]))
+                if (char.IsWhiteSpace(input[pos]))
                 {
-                    if (Char.IsDigit(input[pos]))
-                        for (int i = pos + 1;
-                            i < input.Length && Char.IsDigit(input[i]);
-                            i++)
-                            s += input[i];
-                    else if (Char.IsLetter(input[pos]))
-                        for (int i = pos + 1; i < input.Length &&
-                            (Char.IsLetter(input[i]) || Char.IsDigit(input[i])); i++)
-                            s += input[i];
+                    pos++;
+                    continue;
                 }
+
+                char ch = input[pos];
+                string s = ch.ToString();
+
+                if (char.IsDigit(ch))
+                {
+                    int i = pos + 1;
+                    while (i < input.Length && char.IsDigit(input[i]))
+                    {
+                        s += input[i];
+                        i++;
+                    }
+                }
+                else if (char.IsLetter(ch))
+                {
+                    if (ch != SYMBOL_UNARY_MINUS && ch != SYMBOL_UNARY_PLUS)
+                    {
+                        int i = pos + 1;
+                        while (i < input.Length && char.IsLetter(input[i]))
+                        {
+                            s += input[i];
+                            i++;
+                        }
+                    }
+                }
+
                 yield return s;
                 pos += s.Length;
             }
         }
 
-        ///<summary>
-        /// Формує  масив, в якому розташовуються оператори і символи 
-        /// представлені в зворотному польському записі (без дужок)
-        /// На  цьому ж етапі відшукується решта всіх помилок (див. код).
-        /// По суті - це компіляція.
+        /// <summary>
+        /// Формує масив токенів у зворотному польському записі (RPN)
         /// </summary>
-        /// <returns> массив зворотнього польського запису </returns>
         public static ArrayList CreateStack()
         {
             ArrayList result = new ArrayList();
             Stack<string> stack = new Stack<string>();
 
-            foreach (string c in Separate(expression))
+            foreach (string rawToken in Separate(expression))
             {
+                string c = string.Equals(rawToken, SYMBOL_OPERATOR_MOD, StringComparison.OrdinalIgnoreCase)
+                    ? SYMBOL_OPERATOR_MOD
+                    : rawToken;
+
                 if (IsOperator(c))
                 {
-                    if (stack.Count > 0 && !c.Equals(SYMBOL_OPEN_BRACKET.ToString()))
+                    if (c == SYMBOL_OPEN_BRACKET.ToString())
                     {
-                        if (c.Equals(SYMBOL_CLOSE_BRACKET.ToString()))
+                        stack.Push(c);
+                    }
+                    else if (c == SYMBOL_CLOSE_BRACKET.ToString())
+                    {
+                        while (stack.Count > 0 && stack.Peek() != SYMBOL_OPEN_BRACKET.ToString())
                         {
-                            string s = stack.Pop();
-                            while (s != SYMBOL_OPEN_BRACKET.ToString())
-                            {
-                                result.Add(s);
-                                s = stack.Pop();
-                            }
+                            result.Add(stack.Pop());
                         }
-                        else
-                            if (GetPriority(c) > GetPriority(stack.Peek()))
-                            stack.Push(c);
-                        else
+                        if (stack.Count > 0 && stack.Peek() == SYMBOL_OPEN_BRACKET.ToString())
                         {
-                            while (stack.Count > 0 && GetPriority(c) <= GetPriority(stack.Peek()))
-                                result.Add(stack.Pop());
-                            stack.Push(c);
+                            stack.Pop();
                         }
                     }
                     else
+                    {
+                        while (stack.Count > 0 &&
+                               stack.Peek() != SYMBOL_OPEN_BRACKET.ToString() &&
+                               GetPriority(c) <= GetPriority(stack.Peek()))
+                        {
+                            result.Add(stack.Pop());
+                        }
                         stack.Push(c);
+                    }
                 }
                 else
+                {
                     result.Add(c);
+                }
             }
-            if (stack.Count > 0)
-                foreach (string c in stack)
-                    result.Add(c);
+
+            while (stack.Count > 0)
+            {
+                string top = stack.Pop();
+                if (top != SYMBOL_OPEN_BRACKET.ToString())
+                    result.Add(top);
+            }
 
             return result;
-
         }
 
-
-        ///<summary>
+        /// <summary>
         /// Обчислення зворотнього польського запису
         /// </summary>
-        /// <returns> результат обчислень, або повідомлення про помилку </returns>
         public static string RunEstimate()
         {
             Stack<string> stack = new Stack<string>();
@@ -397,32 +424,29 @@ namespace AnalaizerClassLibrary
                 queue.Enqueue((string)item);
             }
 
+            if (queue.Count == 0)
+                return "";
+
+            if (queue.Count > MAX_COUNT_OPERANDS)
+                return "&" + ErrorsExpression.ERROR_08;
+
             if (queue.Count == 1)
-            {
                 return queue.Dequeue();
-            }
-            else
-            {
-                if (queue.Count > MAX_COUNT_OPERANDS)
-                    return "&" + ErrorsExpression.ERROR_08;
-            }
 
-            string str = queue.Dequeue();
-
-            while (queue.Count >= 0)
+            while (queue.Count > 0)
             {
+                string str = queue.Dequeue();
+
                 if (!IsOperator(str))
                 {
                     stack.Push(str);
-                    str = queue.Dequeue();
                 }
                 else
                 {
                     long res = 0;
                     try
                     {
-
-                        switch (str)
+                        switch (str.ToLowerInvariant())
                         {
                             case "+":
                                 {
@@ -452,7 +476,7 @@ namespace AnalaizerClassLibrary
                                     res = CalcClass.Div(a, b);
                                     break;
                                 }
-                            case "%":
+                            case "mod":
                                 {
                                     long b = Convert.ToInt64(stack.Pop());
                                     long a = Convert.ToInt64(stack.Pop());
@@ -473,81 +497,67 @@ namespace AnalaizerClassLibrary
                                 }
                         }
                     }
-
                     catch
                     {
                         return "&" + CalcClass.lastError;
                     }
 
-
                     stack.Push(res.ToString());
-                    if (queue.Count > 0)
-                        str = queue.Dequeue();
-                    else
-                        break;
                 }
             }
 
-            return stack.Pop();
-
-
-        }
-
-        private static string InsertSymbol(string input, char symbol, int position)
-        {
-            string res = "";
-            for (int i = 0; i < input.Length; i++)
-            {
-                if (i == position) res += symbol;
-                else res += input[i];
-            }
-            return res;
-        }
-
-        public static string ReplaceUnaryPlusMinus(string input)
-        {
-            string res = input.Replace(" ", "");
-
-            for (int i = 0; i < res.Length; i++)
-            {
-                char currentSymbol = res[i];
-                if (currentSymbol == SYMBOL_OPERATOR_ADD)
-                {
-                    char previosSymbol = SYMBOL_OPERATOR_MUL;
-
-                    if (i > 0) previosSymbol = res[i - 1];
-
-                    if (i < res.Length - 1)
-                    {
-                        char nextSymbol = res[i + 1];
-                        if ((nextSymbol == SYMBOL_OPEN_BRACKET || char.IsDigit(nextSymbol)) && (_operators.Contains(previosSymbol) || previosSymbol == SYMBOL_OPEN_BRACKET))
-                            res = InsertSymbol(res, SYMBOL_UNARY_PLUS, i);
-                    }
-                }
-
-                if (currentSymbol == SYMBOL_OPERATOR_SUB)
-                {
-                    char previosSymbol = SYMBOL_OPERATOR_MUL;
-
-                    if (i > 0) previosSymbol = res[i - 1];
-
-                    if (i < res.Length - 1)
-                    {
-                        char nextSymbol = res[i + 1];
-                        if ((nextSymbol == SYMBOL_OPEN_BRACKET || char.IsDigit(nextSymbol)) && (_operators.Contains(previosSymbol) || previosSymbol == SYMBOL_OPEN_BRACKET))
-                            res = InsertSymbol(res, SYMBOL_UNARY_MINUS, i);
-                    }
-                }
-            }
-
-            return res;
+            return stack.Count > 0 ? stack.Pop() : "";
         }
 
         /// <summary>
-        /// Метод, який організовує обчислення. 
-        /// По черзі запускає CheckCorrncy, Format, CreateStack і RunEstimate
+        /// Замінює унарні '+' та '-' на 'p' та 'm', зберігаючи пропуски
         /// </summary>
-        /// <returns></returns>
+        public static string ReplaceUnaryPlusMinus(string input)
+        {
+            if (string.IsNullOrEmpty(input))
+                return "";
+
+            char[] chars = input.ToCharArray();
+
+            for (int i = 0; i < chars.Length; i++)
+            {
+                char current = chars[i];
+                if (current != SYMBOL_OPERATOR_ADD && current != SYMBOL_OPERATOR_SUB)
+                    continue;
+
+                int prevIdx = i - 1;
+                while (prevIdx >= 0 && char.IsWhiteSpace(chars[prevIdx]))
+                    prevIdx--;
+
+                int nextIdx = i + 1;
+                while (nextIdx < chars.Length && char.IsWhiteSpace(chars[nextIdx]))
+                    nextIdx++;
+
+                bool hasValidNext = nextIdx < chars.Length &&
+                                    (chars[nextIdx] == SYMBOL_OPEN_BRACKET ||
+                                     char.IsDigit(chars[nextIdx]) ||
+                                     chars[nextIdx] == SYMBOL_UNARY_MINUS ||
+                                     chars[nextIdx] == SYMBOL_UNARY_PLUS);
+
+                bool isUnaryPosition = prevIdx < 0 ||
+                                       chars[prevIdx] == SYMBOL_OPEN_BRACKET ||
+                                       _operators.Contains(chars[prevIdx]) ||
+                                       _unary_operators.Contains(chars[prevIdx]) ||
+                                       (prevIdx >= 2 &&
+                                        string.Equals(new string(chars, prevIdx - 2, 3), SYMBOL_OPERATOR_MOD, StringComparison.OrdinalIgnoreCase));
+
+                if (hasValidNext && isUnaryPosition)
+                {
+                    chars[i] = current == SYMBOL_OPERATOR_ADD ? SYMBOL_UNARY_PLUS : SYMBOL_UNARY_MINUS;
+                }
+            }
+
+            return new string(chars);
+        }
+
+        /// <summary>
+        /// Організовує перевірку та обчислення виразу
+        /// </summary>
         public static string Estimate()
         {
             if (!CheckCurrency())
@@ -562,11 +572,7 @@ namespace AnalaizerClassLibrary
             if (format.StartsWith("&"))
                 return format;
 
-
             return RunEstimate();
-
         }
-
     }
 }
-

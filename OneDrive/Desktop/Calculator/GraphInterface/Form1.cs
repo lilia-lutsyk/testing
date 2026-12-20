@@ -22,141 +22,121 @@ namespace GraphInterface
         int timercount = 0;
         bool IstimeOut = false;
         char sign = ' ';
+
         public Form1()
         {
             InitializeComponent();
         }
-        private void button1_Click(object sender, EventArgs e)
+
+        private void AppendToExpression(string text)
         {
-            textBoxExpression.Text += "1";
+            int selStart = textBoxExpression.SelectionStart;
+            textBoxExpression.Text = textBoxExpression.Text.Insert(selStart, text);
+            textBoxExpression.SelectionStart = selStart + text.Length;
+            textBoxExpression.Focus();
             IstimeOut = false;
         }
-        private void button2_Click(object sender, EventArgs e)
-        {
-            textBoxExpression.Text += "2";
-            IstimeOut = false;
-        }
-        private void button3_Click(object sender, EventArgs e)
-        {
-            textBoxExpression.Text += "3";
-            IstimeOut = false;
-        }
-        private void button4_Click(object sender, EventArgs e)
-        {
-            textBoxExpression.Text += "4";
-            IstimeOut = false;
-        }
-        private void button5_Click(object sender, EventArgs e)
-        {
-            textBoxExpression.Text += "5";
-            IstimeOut = false;
-        }
-        private void button6_Click(object sender, EventArgs e)
-        {
-            textBoxExpression.Text += "6";
-            IstimeOut = false;
-        }
-        private void button7_Click(object sender, EventArgs e)
-        {
-            textBoxExpression.Text += "7";
-            IstimeOut = false;
-        }
-        private void button8_Click(object sender, EventArgs e)
-        {
-            textBoxExpression.Text += "8";
-            IstimeOut = false;
-        }
-        private void button9_Click(object sender, EventArgs e)
-        {
-            textBoxExpression.Text += "9";
-            IstimeOut = false;
-        }
-        private void button0_Click(object sender, EventArgs e)
-        {
-            textBoxExpression.Text += "0";
-            IstimeOut = false;
-        }
+
+        private void button1_Click(object sender, EventArgs e) => AppendToExpression("1");
+        private void button2_Click(object sender, EventArgs e) => AppendToExpression("2");
+        private void button3_Click(object sender, EventArgs e) => AppendToExpression("3");
+        private void button4_Click(object sender, EventArgs e) => AppendToExpression("4");
+        private void button5_Click(object sender, EventArgs e) => AppendToExpression("5");
+        private void button6_Click(object sender, EventArgs e) => AppendToExpression("6");
+        private void button7_Click(object sender, EventArgs e) => AppendToExpression("7");
+        private void button8_Click(object sender, EventArgs e) => AppendToExpression("8");
+        private void button9_Click(object sender, EventArgs e) => AppendToExpression("9");
+        private void button0_Click(object sender, EventArgs e) => AppendToExpression("0");
 
         private void buttonABS_Click(object sender, EventArgs e)
         {
             timer1.Interval = 1000;
             timercount = 0;
             timer1.Start();
-            int count = 0;
+
+            string txt = textBoxExpression.Text;
+            if (string.IsNullOrEmpty(txt))
+            {
+                AppendToExpression("m");
+                return;
+            }
+
             if (IstimeOut == false)
             {
-                char temp = Convert.ToChar(textBoxExpression.Text.Substring(textBoxExpression.Text.Length - 1));
+                int count = 0;
+                char temp = txt[txt.Length - 1];
                 bool check = isNumber(temp);
-                long a = 0;
                 string numberToConvert = "";
+                sign = ' ';
 
-                if (check == true)
+                if (check)
                 {
                     count++;
                     numberToConvert += temp;
-                    while (check == true && textBoxExpression.Text.Length > count)
+                    while (check && txt.Length > count)
                     {
-                        int from = textBoxExpression.Text.Length - count - 1;
-                        temp = textBoxExpression.Text.Substring(from).First();
+                        int from = txt.Length - count - 1;
+                        temp = txt[from];
                         check = isNumber(temp);
-                        if (check == true)
+                        if (check)
                         {
                             numberToConvert = temp + numberToConvert;
                             count++;
                         }
-                        else sign = temp;
+                        else
+                        {
+                            sign = temp;
+                        }
                     }
-                    a = long.Parse(numberToConvert);
                 }
+
+                if (check == false && count == 0)
+                {
+                    char lastChar = txt[txt.Length - 1];
+                    if (lastChar == 'm')
+                        textBoxExpression.Text = txt.Substring(0, txt.Length - 1) + "p";
+                    else if (lastChar == 'p')
+                        textBoxExpression.Text = txt.Substring(0, txt.Length - 1) + "m";
+                    else
+                        AppendToExpression("m");
+                    return;
+                }
+
                 if (sign == '*' || sign == '/' || sign == '(' || sign == ' ')
                 {
-                    textBoxExpression.Text = textBoxExpression.Text.Substring(0, textBoxExpression.Text.Length - count) + "-" + a;
+                    textBoxExpression.Text = txt.Substring(0, txt.Length - count) + "m" + numberToConvert;
                 }
                 else if (sign == '+' || sign == 'p')
                 {
-                    textBoxExpression.Text = textBoxExpression.Text.Substring(0, textBoxExpression.Text.Length - count - 1) + "-" + a;
+                    textBoxExpression.Text = txt.Substring(0, txt.Length - count - 1) + "m" + numberToConvert;
                 }
                 else if (sign == '-' || sign == 'm')
                 {
-                    textBoxExpression.Text = textBoxExpression.Text.Substring(0, textBoxExpression.Text.Length - count - 1) + "+" + a;
+                    textBoxExpression.Text = txt.Substring(0, txt.Length - count - 1) + "p" + numberToConvert;
                 }
                 else if (sign == ')')
                 {
-                    textBoxExpression.Text = textBoxExpression.Text;
+                    AppendToExpression("*m");
                 }
             }
             else
             {
-                textBoxExpression.Text += "-";
+                AppendToExpression("m");
                 timer1.Stop();
                 timercount = 0;
                 IstimeOut = false;
             }
         }
+
         private bool isNumber(char number)
         {
-            if (number == '0' || number == '1' || number == '2' || number == '3' ||
-           number == '4' || number == '5' || number == '6' || number == '7' || number == '8' || number == '9')
-                return true;
-            else return false;
-        }
-        private void buttonDiv_Click(object sender, EventArgs e)
-        {
-            textBoxExpression.Text += "/";
-        }
-        private void buttonMult_Click(object sender, EventArgs e)
-        {
-            textBoxExpression.Text += "*";
-        }
-        private void buttonSub_Click(object sender, EventArgs e)
-        {
-            textBoxExpression.Text += "-";
+            return number >= '0' && number <= '9';
         }
 
-        private void buttonAdd_Click(object sender, EventArgs e)
-        {
-            textBoxExpression.Text += "+";
-        }
+        private void buttonDiv_Click(object sender, EventArgs e) => AppendToExpression("/");
+        private void buttonMult_Click(object sender, EventArgs e) => AppendToExpression("*");
+        private void buttonSub_Click(object sender, EventArgs e) => AppendToExpression("-");
+        private void buttonAdd_Click(object sender, EventArgs e) => AppendToExpression("+");
 
         private void buttonMR_Click(object sender, EventArgs e)
         {
@@ -164,7 +144,7 @@ namespace GraphInterface
                 textBoxExpression.Text += memory.ToString();
             else if (textBoxExpression.Text.Length > 0)
             {
-                bool checkNumber = isNumber(textBoxExpression.Text.Substring(textBoxExpression.Text.Length - 1).FirstOrDefault());
+                bool checkNumber = isNumber(textBoxExpression.Text.Last());
                 if (checkNumber == false)
                     textBoxExpression.Text += memory.ToString();
             }
@@ -180,68 +160,85 @@ namespace GraphInterface
                 memory += 0;
             else
             {
-                bool isNumber = int.TryParse(result, out checkResult);
-                //TryParse переконвертовує введене стрінгове значення в Int32, та заодно перевіряє чи воно інтове, повертає
-                //true або false
-                if (isNumber == true)
+                bool parsed = int.TryParse(result, out checkResult);
+                if (parsed)
                 {
-                    if (checkResult + memory >= int.MaxValue || checkResult + memory <= int.MinValue ||
-                         checkResult >= int.MaxValue || checkResult <= int.MinValue)
+                    if ((long)checkResult + memory >= int.MaxValue || (long)checkResult + memory <= int.MinValue ||
+                        checkResult >= int.MaxValue || checkResult <= int.MinValue)
                         MessageBox.Show(ErrorsExpression.ERROR_06);
                     else
                         memory += checkResult;
                 }
-                else MessageBox.Show($"Error code can't be written into memory!");
+                else
+                {
+                    MessageBox.Show("Error code can't be written into memory!");
+                }
             }
         }
+
         private void buttonMC_Click(object sender, EventArgs e)
         {
             memory = 0;
             textBoxResult.Text = "";
         }
+
         private void buttonEqual_Click(object sender, EventArgs e)
         {
             label2.Text = "Result";
             timercount = 0;
             IstimeOut = false;
-            AnalaizerClass.expression = textBoxExpression.Text;
-            string results = AnalaizerClass.Estimate();
-            if (results.StartsWith("&"))
+
+            try
+            {
+                AnalaizerClass.expression = textBoxExpression.Text;
+                string results = AnalaizerClass.Estimate();
+
+                if (!string.IsNullOrEmpty(results) && results.StartsWith("&"))
+                {
+                    string cleanError = results.TrimStart('&');
+                    this.textBoxResult.ForeColor = Color.Red;
+                    this.textBoxResult.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+                    this.textBoxResult.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+                    this.textBoxResult.Text = cleanError;
+
+                    throw new InvalidOperationException(cleanError);
+                }
+                else
+                {
+                    this.textBoxResult.ForeColor = Color.Blue;
+                    this.textBoxResult.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+                    this.textBoxResult.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+                    this.textBoxResult.Text = results;
+                }
+            }
+            catch (Exception ex)
             {
                 this.textBoxResult.ForeColor = Color.Red;
                 this.textBoxResult.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
                 this.textBoxResult.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-
+                this.textBoxResult.Text = ex.Message;
             }
-            else
-            {
-                this.textBoxResult.ForeColor = Color.Blue;
-                this.textBoxResult.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-                this.textBoxResult.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            }
-            textBoxResult.Text = results;
-
         }
+
         private void buttonOpenBracket_Click(object sender, EventArgs e)
         {
             IstimeOut = false;
-            if (textBoxExpression.Text != "")
+            if (!string.IsNullOrEmpty(textBoxExpression.Text))
             {
-                char znak = textBoxExpression.Text.Substring(textBoxExpression.Text.Length - 1).FirstOrDefault();
-                bool isZnak = isNumber(znak);
-                if (isZnak == false)
-                    textBoxExpression.Text += "(";
+                char znak = textBoxExpression.Text.Last();
+                if (!isNumber(znak))
+                    AppendToExpression("(");
                 else
-                    textBoxExpression.Text += "*(";
+                    AppendToExpression("*(");
             }
             else
-                textBoxExpression.Text += "(";
+            {
+                AppendToExpression("(");
+            }
         }
 
-        private void buttonCloseBracket_Click(object sender, EventArgs e)
-        {
-            textBoxExpression.Text += ")";
-        }
+        private void buttonCloseBracket_Click(object sender, EventArgs e) => AppendToExpression(")");
+
         private void buttonBS_Click(object sender, EventArgs e)
         {
             if (textBoxExpression.Text.Length == 1)
@@ -253,107 +250,87 @@ namespace GraphInterface
                 textBoxExpression.Text = textBoxExpression.Text.Substring(0, textBoxExpression.Text.Length - 1);
             }
         }
+
         private void buttonC_Click(object sender, EventArgs e)
         {
             textBoxExpression.Text = string.Empty;
             textBoxResult.Text = string.Empty;
         }
-        private void buttonMod_Click(object sender, EventArgs e)
-        {
-            textBoxExpression.Text += "%";
-        }
+
+        private void buttonMod_Click(object sender, EventArgs e) => AppendToExpression("mod");
 
         private void textBoxExpression_TextChanged(object sender, EventArgs e)
         {
             expression = textBoxExpression.Text;
-            if (textBoxExpression.Text.Length > 1 && textBoxExpression.Text.StartsWith("0"))
-            {
-                textBoxExpression.Text = textBoxExpression.Text.Substring(1);
-            }
-
             bool checkNumber = false;
             foreach (char item in textBoxExpression.Text)
             {
                 checkNumber = isNumber(item);
             }
-            if (checkNumber == true || textBoxExpression.Text == "")
+            if (checkNumber || textBoxExpression.Text == "")
             {
                 sign = ' ';
             }
         }
+
         private void Form1_KeyDown(object sender, KeyEventArgs e)
         {
-            // Initialize the flag to false.
-            textBoxExpression.Focus();
             nonNumberEntered = false;
-            if (e.KeyValue == (char)Keys.Escape)
+
+            if (e.KeyCode == Keys.Escape)
             {
                 this.Close();
+                return;
             }
-            if (e.KeyValue == (char)Keys.Enter)
+
+            if (e.KeyCode == Keys.Enter)
             {
-                textBoxExpression.Focus();
+                e.Handled = true;
+                e.SuppressKeyPress = true;
                 buttonEqual_Click(sender, e);
+                return;
             }
-            //If shift key was pressed, it's an alowed symbol.
-            if (Control.ModifierKeys == Keys.Shift)
+
+            bool isDigit = (e.KeyCode >= Keys.D0 && e.KeyCode <= Keys.D9) ||
+                           (e.KeyCode >= Keys.NumPad0 && e.KeyCode <= Keys.NumPad9);
+
+            bool isAllowedSymbolOrLetter =
+                e.KeyCode == Keys.Back ||
+                e.KeyCode == Keys.Space ||
+                e.KeyCode == Keys.OemMinus ||
+                e.KeyCode == Keys.Subtract ||
+                e.KeyCode == Keys.Oemplus ||
+                e.KeyCode == Keys.Add ||
+                e.KeyCode == Keys.Multiply ||
+                e.KeyCode == Keys.Divide ||
+                e.KeyCode == Keys.OemQuestion ||
+                e.KeyCode == Keys.OemBackslash ||
+                e.KeyCode == Keys.OemOpenBrackets ||
+                e.KeyCode == Keys.OemCloseBrackets ||
+                e.KeyCode == Keys.M ||
+                e.KeyCode == Keys.P ||
+                e.KeyCode == Keys.O ||
+                e.KeyCode == Keys.D;
+
+            if (!isDigit && !isAllowedSymbolOrLetter)
             {
-                if (e.KeyCode != Keys.Multiply &&
-                    e.KeyCode != Keys.Oemplus &&
-                    e.KeyCode != Keys.OemOpenBrackets &&
-                    e.KeyCode != Keys.OemCloseBrackets &&
-                    e.KeyCode != Keys.Add &&
-                    e.KeyCode != Keys.Oem102 &&
-                    e.KeyCode != Keys.Oem5
-                    )
-                {
-                    nonNumberEntered = false;
-                }
-                else nonNumberEntered = true;
-            }
-            // Determine whether the keystroke is a number from the top of the keyboard.
-            if (e.KeyCode < Keys.D0 || e.KeyCode > Keys.D9)
-            {
-                // Determine whether the keystroke is a number from the keypad.
-                if (e.KeyCode < Keys.NumPad0 || e.KeyCode > Keys.NumPad9)
-                {
-                    // Determine whether the keystroke is not backspace or operands
-                    if (e.KeyCode != Keys.Back &&
-                    e.KeyCode != Keys.OemMinus &&
-                    e.KeyCode != Keys.Divide &&
-                    e.KeyCode != Keys.OemBackslash &&
-                    e.KeyCode != Keys.Multiply &&
-                    e.KeyCode != Keys.Oemplus &&
-                    e.KeyCode != Keys.OemOpenBrackets &&
-                    e.KeyCode != Keys.OemCloseBrackets &&
-                    e.KeyCode != Keys.Add &&
-                    e.KeyCode != Keys.Oem102 &&
-                     e.KeyCode != Keys.Oem4 &&
-                     e.KeyCode != Keys.Oem5 &&
-                     e.KeyCode != Keys.OemQuestion
-                    )
-                    {
-                        // A non-numerical keystroke was pressed.
-                        // Set the flag to true and evaluate in KeyPress event.
-                        nonNumberEntered = true;
-                    }
-                    else nonNumberEntered = false;
-                }
+                nonNumberEntered = true;
             }
         }
+
         private void textBoxResult_TextChanged(object sender, EventArgs e)
         {
             result = textBoxResult.Text;
         }
+
         private void Form1_KeyPress(object sender, KeyPressEventArgs e)
         {
-            // Check for the flag being set in the KeyDown event.
-            if (nonNumberEntered == true)
+            if (nonNumberEntered)
             {
-                // Stop the character from being entered into the control since it is non-numerical.
                 e.Handled = true;
             }
         }
+
         private void timer1_Tick(object sender, EventArgs e)
         {
             if (timercount < 3)

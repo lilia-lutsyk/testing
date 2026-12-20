@@ -101,7 +101,7 @@ namespace lab3.Features
             {
                 this.ScenarioStart();
 #line 3
-    testRunner.Given("the API endpoint for delete \"https://restful-booker.herokuapp.com/booking/2776\"", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
+    testRunner.Given("the API endpoint for delete \"https://restful-booker.herokuapp.com/booking/863\"", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
 #line hidden
 #line 4
     testRunner.When("I send a DELETE request with ID and a valid token", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");

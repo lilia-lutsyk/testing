@@ -1,0 +1,200 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\\u041B\u0456\u043B\u044F\\OneDrive\\Desktop\\lab3\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{72906B0F-EEB4-4CFD-B4EE-BDEE702A9059}|lab3\\lab3.csproj|c:\\users\\\u043B\u0456\u043B\u044F\\onedrive\\desktop\\lab3\\lab3\\features\\deletebook.feature||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{72906B0F-EEB4-4CFD-B4EE-BDEE702A9059}|lab3\\lab3.csproj|solutionrelative:lab3\\features\\deletebook.feature||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{72906B0F-EEB4-4CFD-B4EE-BDEE702A9059}|lab3\\lab3.csproj|c:\\users\\\u043B\u0456\u043B\u044F\\onedrive\\desktop\\lab3\\lab3\\features\\getbookingid.feature||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{72906B0F-EEB4-4CFD-B4EE-BDEE702A9059}|lab3\\lab3.csproj|solutionrelative:lab3\\features\\getbookingid.feature||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{72906B0F-EEB4-4CFD-B4EE-BDEE702A9059}|lab3\\lab3.csproj|c:\\users\\\u043B\u0456\u043B\u044F\\onedrive\\desktop\\lab3\\lab3\\stepdefinitions\\getbookingid.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{72906B0F-EEB4-4CFD-B4EE-BDEE702A9059}|lab3\\lab3.csproj|solutionrelative:lab3\\stepdefinitions\\getbookingid.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{72906B0F-EEB4-4CFD-B4EE-BDEE702A9059}|lab3\\lab3.csproj|c:\\users\\\u043B\u0456\u043B\u044F\\onedrive\\desktop\\lab3\\lab3\\features\\createbook.feature||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{72906B0F-EEB4-4CFD-B4EE-BDEE702A9059}|lab3\\lab3.csproj|solutionrelative:lab3\\features\\createbook.feature||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{72906B0F-EEB4-4CFD-B4EE-BDEE702A9059}|lab3\\lab3.csproj|c:\\users\\\u043B\u0456\u043B\u044F\\onedrive\\desktop\\lab3\\lab3\\features\\createtoken.feature||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{72906B0F-EEB4-4CFD-B4EE-BDEE702A9059}|lab3\\lab3.csproj|solutionrelative:lab3\\features\\createtoken.feature||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{72906B0F-EEB4-4CFD-B4EE-BDEE702A9059}|lab3\\lab3.csproj|c:\\users\\\u043B\u0456\u043B\u044F\\onedrive\\desktop\\lab3\\lab3\\features\\partialupdate.feature||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{72906B0F-EEB4-4CFD-B4EE-BDEE702A9059}|lab3\\lab3.csproj|solutionrelative:lab3\\features\\partialupdate.feature||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{72906B0F-EEB4-4CFD-B4EE-BDEE702A9059}|lab3\\lab3.csproj|c:\\users\\\u043B\u0456\u043B\u044F\\onedrive\\desktop\\lab3\\lab3\\stepdefinitions\\createbook.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{72906B0F-EEB4-4CFD-B4EE-BDEE702A9059}|lab3\\lab3.csproj|solutionrelative:lab3\\stepdefinitions\\createbook.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{72906B0F-EEB4-4CFD-B4EE-BDEE702A9059}|lab3\\lab3.csproj|c:\\users\\\u043B\u0456\u043B\u044F\\onedrive\\desktop\\lab3\\lab3\\stepdefinitions\\comic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{72906B0F-EEB4-4CFD-B4EE-BDEE702A9059}|lab3\\lab3.csproj|solutionrelative:lab3\\stepdefinitions\\comic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{72906B0F-EEB4-4CFD-B4EE-BDEE702A9059}|lab3\\lab3.csproj|c:\\users\\\u043B\u0456\u043B\u044F\\onedrive\\desktop\\lab3\\lab3\\stepdefinitions\\createtoken.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{72906B0F-EEB4-4CFD-B4EE-BDEE702A9059}|lab3\\lab3.csproj|solutionrelative:lab3\\stepdefinitions\\createtoken.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{72906B0F-EEB4-4CFD-B4EE-BDEE702A9059}|lab3\\lab3.csproj|c:\\users\\\u043B\u0456\u043B\u044F\\onedrive\\desktop\\lab3\\lab3\\stepdefinitions\\deletebook.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{72906B0F-EEB4-4CFD-B4EE-BDEE702A9059}|lab3\\lab3.csproj|solutionrelative:lab3\\stepdefinitions\\deletebook.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 126,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 800,
+          "SelectedChildIndex": 11,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e5c86464-96be-4d7c-9a8b-abcb3bbf5f92}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e1b7d1f8-9b3c-49b1-8f4f-bfc63a88835d}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CreateToken.feature",
+              "DocumentMoniker": "C:\\Users\\\u041B\u0456\u043B\u044F\\OneDrive\\Desktop\\lab3\\lab3\\Features\\CreateToken.feature",
+              "RelativeDocumentMoniker": "lab3\\Features\\CreateToken.feature",
+              "ToolTip": "C:\\Users\\\u041B\u0456\u043B\u044F\\OneDrive\\Desktop\\lab3\\lab3\\Features\\CreateToken.feature",
+              "RelativeToolTip": "lab3\\Features\\CreateToken.feature",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-10-19T15:20:35.013Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "PartialUpdate.feature",
+              "DocumentMoniker": "C:\\Users\\\u041B\u0456\u043B\u044F\\OneDrive\\Desktop\\lab3\\lab3\\Features\\PartialUpdate.feature",
+              "RelativeDocumentMoniker": "lab3\\Features\\PartialUpdate.feature",
+              "ToolTip": "C:\\Users\\\u041B\u0456\u043B\u044F\\OneDrive\\Desktop\\lab3\\lab3\\Features\\PartialUpdate.feature",
+              "RelativeToolTip": "lab3\\Features\\PartialUpdate.feature",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-10-18T18:00:12.767Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "GetBookingId.cs",
+              "DocumentMoniker": "C:\\Users\\\u041B\u0456\u043B\u044F\\OneDrive\\Desktop\\lab3\\lab3\\StepDefinitions\\GetBookingId.cs",
+              "RelativeDocumentMoniker": "lab3\\StepDefinitions\\GetBookingId.cs",
+              "ToolTip": "C:\\Users\\\u041B\u0456\u043B\u044F\\OneDrive\\Desktop\\lab3\\lab3\\StepDefinitions\\GetBookingId.cs",
+              "RelativeToolTip": "lab3\\StepDefinitions\\GetBookingId.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-18T17:52:00.921Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GetBookingId.feature",
+              "DocumentMoniker": "C:\\Users\\\u041B\u0456\u043B\u044F\\OneDrive\\Desktop\\lab3\\lab3\\Features\\GetBookingId.feature",
+              "RelativeDocumentMoniker": "lab3\\Features\\GetBookingId.feature",
+              "ToolTip": "C:\\Users\\\u041B\u0456\u043B\u044F\\OneDrive\\Desktop\\lab3\\lab3\\Features\\GetBookingId.feature",
+              "RelativeToolTip": "lab3\\Features\\GetBookingId.feature",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-10-18T17:50:30.841Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CreateBook.cs",
+              "DocumentMoniker": "C:\\Users\\\u041B\u0456\u043B\u044F\\OneDrive\\Desktop\\lab3\\lab3\\StepDefinitions\\CreateBook.cs",
+              "RelativeDocumentMoniker": "lab3\\StepDefinitions\\CreateBook.cs",
+              "ToolTip": "C:\\Users\\\u041B\u0456\u043B\u044F\\OneDrive\\Desktop\\lab3\\lab3\\StepDefinitions\\CreateBook.cs",
+              "RelativeToolTip": "lab3\\StepDefinitions\\CreateBook.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADkAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-18T17:40:11.891Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CreateBook.feature",
+              "DocumentMoniker": "C:\\Users\\\u041B\u0456\u043B\u044F\\OneDrive\\Desktop\\lab3\\lab3\\Features\\CreateBook.feature",
+              "RelativeDocumentMoniker": "lab3\\Features\\CreateBook.feature",
+              "ToolTip": "C:\\Users\\\u041B\u0456\u043B\u044F\\OneDrive\\Desktop\\lab3\\lab3\\Features\\CreateBook.feature",
+              "RelativeToolTip": "lab3\\Features\\CreateBook.feature",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-10-18T17:39:07.645Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "comic.cs",
+              "DocumentMoniker": "C:\\Users\\\u041B\u0456\u043B\u044F\\OneDrive\\Desktop\\lab3\\lab3\\StepDefinitions\\comic.cs",
+              "RelativeDocumentMoniker": "lab3\\StepDefinitions\\comic.cs",
+              "ToolTip": "C:\\Users\\\u041B\u0456\u043B\u044F\\OneDrive\\Desktop\\lab3\\lab3\\StepDefinitions\\comic.cs",
+              "RelativeToolTip": "lab3\\StepDefinitions\\comic.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAowEwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-10T21:36:29.846Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DeleteBook.feature",
+              "DocumentMoniker": "C:\\Users\\\u041B\u0456\u043B\u044F\\OneDrive\\Desktop\\lab3\\lab3\\Features\\DeleteBook.feature",
+              "RelativeDocumentMoniker": "lab3\\Features\\DeleteBook.feature",
+              "ToolTip": "C:\\Users\\\u041B\u0456\u043B\u044F\\OneDrive\\Desktop\\lab3\\lab3\\Features\\DeleteBook.feature",
+              "RelativeToolTip": "lab3\\Features\\DeleteBook.feature",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2024-10-17T09:53:50.424Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CreateToken.cs",
+              "DocumentMoniker": "C:\\Users\\\u041B\u0456\u043B\u044F\\OneDrive\\Desktop\\lab3\\lab3\\StepDefinitions\\CreateToken.cs",
+              "RelativeDocumentMoniker": "lab3\\StepDefinitions\\CreateToken.cs",
+              "ToolTip": "C:\\Users\\\u041B\u0456\u043B\u044F\\OneDrive\\Desktop\\lab3\\lab3\\StepDefinitions\\CreateToken.cs",
+              "RelativeToolTip": "lab3\\StepDefinitions\\CreateToken.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-17T09:50:58.525Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "DeleteBook.cs",
+              "DocumentMoniker": "C:\\Users\\\u041B\u0456\u043B\u044F\\OneDrive\\Desktop\\lab3\\lab3\\StepDefinitions\\DeleteBook.cs",
+              "RelativeDocumentMoniker": "lab3\\StepDefinitions\\DeleteBook.cs",
+              "ToolTip": "C:\\Users\\\u041B\u0456\u043B\u044F\\OneDrive\\Desktop\\lab3\\lab3\\StepDefinitions\\DeleteBook.cs",
+              "RelativeToolTip": "lab3\\StepDefinitions\\DeleteBook.cs",
+              "ViewState": "AgIAACkAAAAAAAAAAAAmwDoAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-17T09:50:58.554Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

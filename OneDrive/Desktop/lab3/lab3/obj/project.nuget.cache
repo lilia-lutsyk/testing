@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "9vHBQRbHAMQ=",
+  "dgSpecHash": "APDIdZFyeWo=",
   "success": true,
   "projectFilePath": "C:\\Users\\Ліля\\OneDrive\\Desktop\\lab3\\lab3\\lab3.csproj",
   "expectedPackageFiles": [
@@ -106,8 +106,10 @@
     {
       "code": "NU1902",
       "level": "Warning",
-      "warningLevel": 1,
       "message": "Package 'RestSharp' 110.2.0 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-4rr6-2v9v-wcpc",
+      "projectPath": "C:\\Users\\Ліля\\OneDrive\\Desktop\\lab3\\lab3\\lab3.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\Ліля\\OneDrive\\Desktop\\lab3\\lab3\\lab3.csproj",
       "libraryId": "RestSharp",
       "targetGraphs": [
         "net6.0"

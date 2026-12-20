@@ -1,0 +1,11 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\tests-lab2",
+    "\\tests-lab2\\lab2",
+    "\\tests-lab2\\lab2\\Page objects",
+    "\\tests-lab2\\lab2\\StepDefinitions"
+  ],
+  "SelectedNode": "\\tests-lab2\\lab2\\StepDefinitions\\LoginSteps.cs",
+  "PreviewInSolutionExplorer": false
+}

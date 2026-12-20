@@ -230,13 +230,13 @@ namespace lab3.Features
             {
                 this.ScenarioStart();
 #line 24
-    testRunner.When("I send a GET request to \"https://restful-booker.herokuapp.com/booking/2776\"", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
+    testRunner.When("I send a GET request to \"https://restful-booker.herokuapp.com/booking/863\"", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
 #line hidden
 #line 25
     testRunner.Then("the response status code for specific ID should be 200", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
 #line hidden
 #line 26
-    testRunner.And("the response should contain booking details for ID 2776", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+    testRunner.And("the response should contain booking details for ID 863", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
 #line hidden
             }
             this.ScenarioCleanup();
